@@ -178,11 +178,24 @@ class TaskManager {
 
     // 1. Verificamos si hay tareas guardadas en localStorage
     const tasksJson = localStorage.getItem("tasks");
+    let tareasCargadas = null;
 
-    if (tasksJson && tasksJson !== "[]") {
-      this.tasks = JSON.parse(tasksJson);
+    if (tasksJson) {
+      try {
+        const parsed = JSON.parse(tasksJson);
+        // Solo aceptamos los datos si es un arreglo y tiene al menos 1 tarea
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          tareasCargadas = parsed;
+        }
+      } catch (e) {
+        tareasCargadas = null;
+      }
+    }
+
+    if (tareasCargadas) {
+      this.tasks = tareasCargadas;
     } else {
-      // Si no hay tareas guardadas o quedó vacío, restauramos las 5 tareas iniciales requeridas
+      // Si no hay tareas guardadas o la lista quedó en 0, restauramos las 5 tareas iniciales requeridas
       this.tasks = [
         {
           id: 1,
@@ -232,8 +245,10 @@ class TaskManager {
     // 2. Verificamos si está guardado el contador de IDs
     const currentIdString = localStorage.getItem("currentId");
 
-    if (currentIdString) {
+    if (currentIdString && Number(currentIdString) >= this.tasks.length) {
       this.currentId = Number(currentIdString);
+    } else {
+      this.currentId = this.tasks.length + 1;
     }
   }
 
