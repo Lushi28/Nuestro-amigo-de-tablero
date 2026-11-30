@@ -265,7 +265,7 @@ class TaskManager {
 
     // 1. Limpiamos el contenedor para evitar duplicar tarjetas
     contenedorLista.innerHTML = "";
-a
+
     // Si no hay tareas, mostramos un mensaje visual
     if (this.tasks.length === 0) {
       contenedorLista.innerHTML = `
