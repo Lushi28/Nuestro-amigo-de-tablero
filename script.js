@@ -152,15 +152,21 @@ class TaskManager {
   save() {
     if (typeof localStorage === "undefined") return;
 
-    // 1. Convertimos el arreglo this.tasks a string JSON
-    const tasksJson = JSON.stringify(this.tasks);
+    try {
+      // 1. Convertimos el arreglo this.tasks a string JSON
+      const tasksJson = JSON.stringify(this.tasks);
 
-    // 2. Guardamos las tareas con la clave 'tasks'
-    localStorage.setItem("tasks", tasksJson);
+      // 2. Guardamos las tareas con la clave 'tasks'
+      localStorage.setItem("tasks", tasksJson);
 
-    // 3. Convertimos el contador de ID a string y lo guardamos con la clave 'currentId'
-    const currentIdString = String(this.currentId);
-    localStorage.setItem("currentId", currentIdString);
+      // 3. Convertimos el contador de ID a string y lo guardamos con la clave 'currentId'
+      const currentIdString = String(this.currentId);
+      localStorage.setItem("currentId", currentIdString);
+
+      console.log("✅ Tareas guardadas exitosamente en LocalStorage. Total:", this.tasks.length);
+    } catch (error) {
+      console.error("Error al guardar en LocalStorage:", error);
+    }
   }
 
   // ------------------------------------------------------------------------
@@ -201,7 +207,7 @@ class TaskManager {
 
     // 1. Limpiamos el contenedor para evitar duplicar tarjetas
     contenedorLista.innerHTML = "";
-
+a
     // Si no hay tareas, mostramos un mensaje visual
     if (this.tasks.length === 0) {
       contenedorLista.innerHTML = `
@@ -346,6 +352,7 @@ if (typeof document !== "undefined") {
 
       errores.append(lista);
       errores.hidden = false;
+      errores.scrollIntoView({ behavior: "smooth", block: "center" });
       return false;
     }
 
