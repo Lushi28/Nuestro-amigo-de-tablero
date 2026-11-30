@@ -179,10 +179,53 @@ class TaskManager {
     // 1. Verificamos si hay tareas guardadas en localStorage
     const tasksJson = localStorage.getItem("tasks");
 
-    if (tasksJson) {
+    if (tasksJson && tasksJson !== "[]") {
       this.tasks = JSON.parse(tasksJson);
     } else {
-      // Si es la primera vez y no hay nada guardado, guardamos las tareas iniciales
+      // Si no hay tareas guardadas o quedó vacío, restauramos las 5 tareas iniciales requeridas
+      this.tasks = [
+        {
+          id: 1,
+          nombre: "Organizar el espacio de estudio",
+          descripcion: "Dejar el escritorio listo para trabajar con concentración.",
+          asignadoA: "Luisa Sepulveda",
+          fechaDeEntrega: "2026-10-24",
+          estado: "POR HACER"
+        },
+        {
+          id: 2,
+          nombre: "Preparar presentación del proyecto",
+          descripcion: "Reunir las ideas principales y crear las diapositivas.",
+          asignadoA: "Camila Torres",
+          fechaDeEntrega: "2026-10-25",
+          estado: "EN PROCESO"
+        },
+        {
+          id: 3,
+          nombre: "Revisar los requisitos del sprint",
+          descripcion: "Leer la guía y comprobar cada punto de la rúbrica.",
+          asignadoA: "Andrés Gómez",
+          fechaDeEntrega: "2026-10-26",
+          estado: "REVISIÓN"
+        },
+        {
+          id: 4,
+          nombre: "Actualizar el formulario de tareas",
+          descripcion: "Verificar etiquetas, campos y opciones de estado.",
+          asignadoA: "Valentina Rojas",
+          fechaDeEntrega: "2026-10-27",
+          estado: "HECHO"
+        },
+        {
+          id: 5,
+          nombre: "Compartir avances con el equipo",
+          descripcion: "Enviar un resumen claro de los cambios realizados.",
+          asignadoA: "Daniel Herrera",
+          fechaDeEntrega: "2026-10-28",
+          estado: "POR HACER"
+        }
+      ];
+      this.currentId = 6;
       this.save();
     }
 
