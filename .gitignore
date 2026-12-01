@@ -1,0 +1,5 @@
+# Archivos de configuración de editores y compilación
+.vscode/
+backend/target/
+node_modules/
+*.log
